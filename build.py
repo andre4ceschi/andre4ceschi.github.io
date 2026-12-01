@@ -266,6 +266,11 @@ INCLUDES = {"publications": publications_html, "projects": projects_html,
 
 # ---------- page templates ----------
 
+def css_version():
+    import hashlib
+    return hashlib.sha1((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:8]
+
+
 def og_image():
     if not has_photo():
         return ""
@@ -296,7 +301,7 @@ def head(title, desc, slug, lang, alternates=True):
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="{NAME}">
 {og_image()}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={css_version()}">
 </head>
 """
 
