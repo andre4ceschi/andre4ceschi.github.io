@@ -1,0 +1,500 @@
+{
+ "source": "Notion: Andrea, spazio privato / Sito andre4ceschi.com (42939ba1644b81a68924c41718c3bf03)",
+ "synced": "2026-12-01",
+ "pages": [
+  {
+   "slug": "index",
+   "nav": {
+    "en": "Home",
+    "it": "Home"
+   },
+   "in_nav": true,
+   "markdown": {
+    "en": "# Andrea Ceschi, Ph.D.\n\nAssociate Professor of Work and Organizational Psychology at the University of Verona\n\nI am Associate Professor of Work and Organizational Psychology (PSIC-03/B) at the Department of Human Sciences of the University of Verona, where I earned my Ph.D. (Doctor Europaeus) in Organizational Psychology. I am co-founder and Scientific Director of the WOP section of the APRESO Research Center (Applied Research in Society and Organizations) and I hold the Italian National Scientific Qualification as Full and Associate Professor (ASN, 11/E3).\n\nMy research brings together work psychology, decision science and computational modelling. Alongside academic work, I collaborate with public and private organizations as a consultant and trainer, and I have been scientific lead of several national and European research projects.\n\nKeywords: Organizational Behavior, Applied Psychology, Artificial Intelligence, Decision-Making, Individual Differences.",
+    "it": "# Andrea Ceschi, Ph.D.\n\nProfessore associato di Psicologia del lavoro e delle organizzazioni all'Università di Verona\n\nSono professore associato di Psicologia del lavoro e delle organizzazioni (PSIC-03/B) presso il Dipartimento di Scienze Umane dell'Università degli Studi di Verona, dove ho conseguito il Dottorato di ricerca (Doctor Europaeus) in Psicologia delle organizzazioni. Sono co-fondatore e Direttore scientifico della sezione WOP del Centro di Ricerca APRESO (Applied Research in Society and Organizations) e sono abilitato alle funzioni di professore di prima e seconda fascia (ASN, settore 11/E3).\n\nLa mia ricerca integra psicologia del lavoro, scienza delle decisioni e modellizzazione computazionale. All'attività accademica affianco consulenza e formazione per organizzazioni pubbliche e private, con responsabilità scientifica in diversi progetti di ricerca nazionali ed europei.\n\nParole chiave: comportamento organizzativo, psicologia applicata, intelligenza artificiale, processi decisionali, differenze individuali."
+   },
+   "include": "news"
+  },
+  {
+   "slug": "research",
+   "nav": {
+    "en": "Research",
+    "it": "Ricerca"
+   },
+   "in_nav": true,
+   "markdown": {
+    "en": "My research follows three main lines.\n\n## Individual differences and decisions at work\n\nDispositional and cognitive antecedents of organizational behaviour and decision-making processes: personality, decision-making competence, cognitive biases and risk attitudes of workers, managers and entrepreneurs.\n\n## Interventions for well-being, employability and performance\n\nDesign and evaluation of training interventions and active labour policies that support well-being, employability and job performance, including the inclusion at work of people with fragilities and neurodivergent workers.\n\n## Artificial intelligence and predictive models\n\nUse of artificial intelligence, agent-based simulation and predictive models applied to social and organizational behaviour, including voice markers of stress and burnout.\n\n## Research center\n\nI co-founded and direct the WOP section of the APRESO Research Center of the University of Verona: [apreso.org](https://apreso.org).",
+    "it": "La mia ricerca si articola in tre linee principali.\n\n## Differenze individuali e decisioni al lavoro\n\nGli antecedenti disposizionali e cognitivi del comportamento organizzativo e dei processi decisionali: personalità, competenza decisionale, bias cognitivi e atteggiamento verso il rischio di lavoratori, manager e imprenditori.\n\n## Interventi per benessere, occupabilità e prestazione\n\nLa progettazione e la valutazione di interventi di formazione e di politiche attive per il benessere, l'occupabilità e la prestazione lavorativa, compresa l'inclusione lavorativa delle persone con fragilità e dei lavoratori neurodivergenti.\n\n## Intelligenza artificiale e modelli predittivi\n\nL'impiego dell'intelligenza artificiale, della simulazione ad agenti e di modelli predittivi applicati al comportamento sociale e organizzativo, compresi i marcatori vocali di stress e burnout.\n\n## Centro di ricerca\n\nHo co-fondato e dirigo la sezione WOP del Centro di Ricerca APRESO dell'Università di Verona: [apreso.org](https://apreso.org)."
+   }
+  },
+  {
+   "slug": "projects",
+   "nav": {
+    "en": "Projects",
+    "it": "Progetti"
+   },
+   "in_nav": true,
+   "markdown": {
+    "en": "A selection of funded research projects at European, national and regional level, carried out with the APRESO Research Center of the University of Verona.",
+    "it": "Una selezione di progetti di ricerca finanziati a livello europeo, nazionale e regionale, svolti con il Centro di Ricerca APRESO dell'Università di Verona."
+   },
+   "include": "projects"
+  },
+  {
+   "slug": "publications",
+   "nav": {
+    "en": "Publications",
+    "it": "Pubblicazioni"
+   },
+   "in_nav": true,
+   "markdown": {
+    "en": "A selection of recent work. The full list is on [IRIS University of Verona](https://iris.univr.it/cris/rp/rp01292), [Scopus](https://www.scopus.com/authid/detail.uri?authorId=36522629800) and [ORCID](https://orcid.org/0000-0001-9059-9237).",
+    "it": "Una selezione dei lavori più recenti. L'elenco completo è su [IRIS Università di Verona](https://iris.univr.it/cris/rp/rp01292), [Scopus](https://www.scopus.com/authid/detail.uri?authorId=36522629800) e [ORCID](https://orcid.org/0000-0001-9059-9237)."
+   },
+   "include": "publications"
+  },
+  {
+   "slug": "talks",
+   "nav": {
+    "en": "Talks",
+    "it": "Interventi"
+   },
+   "in_nav": true,
+   "markdown": {
+    "en": "Invited talks, keynotes and public engagement events.",
+    "it": "Interventi su invito, relazioni e iniziative di public engagement."
+   },
+   "include": "talks"
+  },
+  {
+   "slug": "teaching",
+   "nav": {
+    "en": "Teaching",
+    "it": "Didattica"
+   },
+   "in_nav": true,
+   "markdown": {
+    "en": "At the University of Verona I teach personnel management, well-being at work and intervention techniques in organizations, training future human resources professionals. I also teach courses in Bolzano.\n\nI chair the Scientific Committee of several postgraduate courses and Masters in Human Resources, and I supervise bachelor, master and doctoral theses on work and organizational psychology.",
+    "it": "All'Università di Verona insegno gestione del personale, benessere lavorativo e tecniche di intervento nelle organizzazioni, formando i futuri professionisti delle risorse umane. Tengo corsi anche a Bolzano.\n\nPresiedo il Comitato scientifico di diversi corsi di perfezionamento e Master in ambito HR e seguo tesi triennali, magistrali e di dottorato in psicologia del lavoro e delle organizzazioni."
+   }
+  },
+  {
+   "slug": "cv",
+   "nav": {
+    "en": "CV",
+    "it": "CV"
+   },
+   "in_nav": true,
+   "markdown": {
+    "en": "## Current position\n\nAssociate Professor of Work and Organizational Psychology (PSIC-03/B), Department of Human Sciences, University of Verona.\n\n## Education\n\nPh.D. (Doctor Europaeus) in Organizational Psychology, University of Verona.\n\n## Qualifications\n\nItalian National Scientific Qualification (ASN) as Full Professor and as Associate Professor, sector 11/E3.\n\nRegistered psychologist, Order of Psychologists of Veneto, section A, n. 11207.\n\n## Roles and affiliations\n\n- Co-founder and Scientific Director of the WOP section of the APRESO Research Center (Applied Research in Society and Organizations), University of Verona\n- Chair of the Scientific Committee of several postgraduate courses and Masters in Human Resources\n- Member of the Intellectual Output Group of the i-NEST Interconnected Nord-Est Innovation Ecosystem\n\n## ERC panels\n\nSH1_10 Management, organisational behaviour, operations management; SH4_2 Personality and social cognition, emotion; SH4_7 Reasoning, decision-making, intelligence.\n\n## Download\n\n[Full CV (PDF)](https://www.dsu.univr.it/documenti/Persona/curr/curr683396.pdf)",
+    "it": "## Posizione attuale\n\nProfessore associato di Psicologia del lavoro e delle organizzazioni (PSIC-03/B), Dipartimento di Scienze Umane, Università degli Studi di Verona.\n\n## Formazione\n\nDottorato di ricerca (Doctor Europaeus) in Psicologia delle organizzazioni, Università degli Studi di Verona.\n\n## Abilitazioni\n\nAbilitazione Scientifica Nazionale alle funzioni di professore di prima e di seconda fascia, settore 11/E3.\n\nPsicologo iscritto all'Ordine degli Psicologi del Veneto, sezione A, n. 11207.\n\n## Ruoli e affiliazioni\n\n- Co-fondatore e Direttore scientifico della sezione WOP del Centro di Ricerca APRESO (Applied Research in Society and Organizations), Università di Verona\n- Presidente del Comitato scientifico di diversi corsi di perfezionamento e Master in ambito HR\n- Membro dell'Intellectual Output Group dell'ecosistema dell'innovazione i-NEST Interconnected Nord-Est Innovation Ecosystem\n\n## Settori ERC\n\nSH1_10 Management, comportamento organizzativo, gestione delle operazioni; SH4_2 Personalità e cognizione sociale, emozioni; SH4_7 Ragionamento, processi decisionali, intelligenza.\n\n## Scarica\n\n[CV completo (PDF)](https://www.dsu.univr.it/documenti/Persona/curr/curr683396.pdf)"
+   }
+  },
+  {
+   "slug": "contact",
+   "nav": {
+    "en": "Contact",
+    "it": "Contatti"
+   },
+   "in_nav": true,
+   "markdown": {
+    "en": "Prof. Andrea Ceschi\nDepartment of Human Sciences, University of Verona\nvia San Francesco 22, 37129 Verona (Italy)\n\nEmail: [andrea.ceschi@univr.it](mailto:andrea.ceschi@univr.it)\nLinkedIn: [linkedin.com/in/andre4ceschi](https://www.linkedin.com/in/andre4ceschi)\nORCID: [0000-0001-9059-9237](https://orcid.org/0000-0001-9059-9237)\nUniversity page: [dsu.univr.it](http://www.dsu.univr.it/?ent=persona&id=4010&lang=en)",
+    "it": "Prof. Andrea Ceschi\nDipartimento di Scienze Umane, Università degli Studi di Verona\nvia San Francesco 22, 37129 Verona\n\nEmail: [andrea.ceschi@univr.it](mailto:andrea.ceschi@univr.it)\nLinkedIn: [linkedin.com/in/andre4ceschi](https://www.linkedin.com/in/andre4ceschi)\nORCID: [0000-0001-9059-9237](https://orcid.org/0000-0001-9059-9237)\nPagina docente: [dsu.univr.it](http://www.dsu.univr.it/?ent=persona&id=4010)"
+   }
+  },
+  {
+   "slug": "privacy",
+   "nav": {
+    "en": "Privacy",
+    "it": "Privacy"
+   },
+   "in_nav": false,
+   "markdown": {
+    "en": "This is the personal website of Andrea Ceschi. It is not an official website of the University of Verona; the official page is on [dsu.univr.it](http://www.dsu.univr.it/?ent=persona&id=4010&lang=en).\n\nThe site uses no cookies, no analytics and no tracking tools. Fonts are served from this site, without third-party services. The site is hosted on GitHub Pages, which may record visitors' IP addresses in its server logs for security purposes, as described in the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).\n\nData controller: Andrea Ceschi, [andrea.ceschi@univr.it](mailto:andrea.ceschi@univr.it).",
+    "it": "Questo è il sito personale di Andrea Ceschi. Non è un sito ufficiale dell'Università di Verona; la pagina ufficiale è su [dsu.univr.it](http://www.dsu.univr.it/?ent=persona&id=4010).\n\nIl sito non usa cookie, strumenti di analisi o di tracciamento. I caratteri sono serviti dal sito stesso, senza servizi di terze parti. Il sito è ospitato su GitHub Pages, che può registrare l'indirizzo IP dei visitatori nei log del server per motivi di sicurezza, come descritto nella [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).\n\nTitolare del trattamento: Andrea Ceschi, [andrea.ceschi@univr.it](mailto:andrea.ceschi@univr.it)."
+   }
+  }
+ ],
+ "links": [
+  {
+   "title": "Email",
+   "url": "mailto:andrea.ceschi@univr.it",
+   "active": true,
+   "order": 100,
+   "expires": null,
+   "type": "Profilo"
+  },
+  {
+   "title": "LinkedIn",
+   "url": "https://www.linkedin.com/in/andre4ceschi",
+   "active": true,
+   "order": 90,
+   "expires": null,
+   "type": "Profilo"
+  },
+  {
+   "title": "Associate Professor of Work and Organizational Psychology at Verona University",
+   "url": "http://www.dsu.univr.it/?ent=persona&id=4010&lang=en",
+   "active": true,
+   "order": 80,
+   "expires": null,
+   "type": "Profilo"
+  },
+  {
+   "title": "APRESO - Applied Research in Society and Organizations",
+   "url": "https://apreso.org/",
+   "active": true,
+   "order": 70,
+   "expires": null,
+   "type": "Progetto"
+  },
+  {
+   "title": "Scopus profile",
+   "url": "https://www.scopus.com/authid/detail.uri?authorId=36522629800",
+   "active": true,
+   "order": 60,
+   "expires": null,
+   "type": "Profilo"
+  },
+  {
+   "title": "ORCID",
+   "url": "https://orcid.org/0000-0001-9059-9237",
+   "active": true,
+   "order": 55,
+   "expires": null,
+   "type": "Profilo"
+  },
+  {
+   "title": "Publications on IRIS University of Verona",
+   "url": "https://iris.univr.it/cris/rp/rp01292",
+   "active": true,
+   "order": 50,
+   "expires": null,
+   "type": "Risorsa"
+  },
+  {
+   "title": "Europass CV",
+   "url": "https://www.dsu.univr.it/documenti/Persona/curr/curr683396.pdf",
+   "active": true,
+   "order": 40,
+   "expires": null,
+   "type": "Risorsa"
+  }
+ ],
+ "publications": [
+  {
+   "title": "Neurodivergencies in the workplace: a PRISMA systematic review of policy effectiveness and employee well-being",
+   "url": "https://doi.org/10.1108/PR-03-2026-0443",
+   "year": 2026,
+   "journal": "Personnel Review",
+   "active": true,
+   "order": 100
+  },
+  {
+   "title": "A Scoping Review on the Use of Voice Biomarkers for Emotional Assessment",
+   "url": "https://doi.org/10.1027/1015-5759/a000915",
+   "year": null,
+   "journal": "European Journal of Psychological Assessment",
+   "active": true,
+   "order": 90
+  },
+  {
+   "title": "Unrevealing the interplay between internal and external factors leading to career decidedness: A three-wave study",
+   "url": "https://doi.org/10.1177/10384162241263049",
+   "year": 2024,
+   "journal": "Australian Journal of Career Development",
+   "active": true,
+   "order": 80
+  },
+  {
+   "title": "Individual differences in risk attitude among managers: a multilevel approach",
+   "url": "https://doi.org/10.1108/IJOA-02-2024-4251",
+   "year": 2024,
+   "journal": "International Journal of Organizational Analysis",
+   "active": true,
+   "order": 70
+  },
+  {
+   "title": "Discriminations in remote work contexts: the pivotal role of diversity and equality management",
+   "url": "https://doi.org/10.1108/IJWHM-02-2024-0022",
+   "year": 2024,
+   "journal": "International Journal of Workplace Health Management",
+   "active": true,
+   "order": 60
+  },
+  {
+   "title": "Evidence of systematic cognitive errors in job performance self-ratings",
+   "url": "https://www.tpmap.org/wp-content/uploads/2024/09/2.pdf",
+   "year": 2024,
+   "journal": "TPM - Testing, Psychometrics, Methodology in Applied Psychology",
+   "active": true,
+   "order": 50
+  },
+  {
+   "title": "Quick-witted entrepreneurs versus systematic managers: a comparative analysis of decision-making competence",
+   "url": "https://doi.org/10.1108/EBHRM-11-2022-0267",
+   "year": null,
+   "journal": "Evidence-based HRM",
+   "active": true,
+   "order": 40
+  },
+  {
+   "title": "Learning in the workplace: evidence on the role of behavioural job crafting on fostering self-perceived employability",
+   "url": "https://doi.org/10.1108/EJTD-11-2022-0119",
+   "year": null,
+   "journal": "European Journal of Training and Development",
+   "active": true,
+   "order": 30
+  }
+ ],
+ "projects": [
+  {
+   "title": "TALìA - Intelligent vocal biomarkers for pathology early detection",
+   "program": "Ministry of Enterprises and Made in Italy (MISE/MIMIT)",
+   "level": "National",
+   "year": 2023,
+   "status": "Ongoing",
+   "role": "Scientific lead, University of Verona",
+   "role_it": "Responsabile scientifico, Università di Verona",
+   "description": "Voice as a biomarker for the early detection and remote monitoring of neurodegenerative and cardiovascular conditions and burnout, using machine learning.",
+   "description_it": "La voce come biomarcatore per la diagnosi precoce e il monitoraggio a distanza di patologie neurodegenerative, cardiovascolari e del burnout, con il machine learning.",
+   "url": null,
+   "active": true,
+   "order": 200
+  },
+  {
+   "title": "SupportSphere - Preventing VET students from going NEET",
+   "program": "Erasmus+ KA220-VET",
+   "level": "European",
+   "year": 2024,
+   "status": "Completed",
+   "role": null,
+   "role_it": null,
+   "description": "Guidance and support systems, peer mentoring and staff training to prevent vocational students from becoming NEET.",
+   "description_it": "Sistemi di orientamento e supporto, mentorship tra pari e formazione del personale per prevenire la condizione di NEET tra gli studenti della formazione professionale.",
+   "url": "https://supportsphereproject.eu/",
+   "active": true,
+   "order": 190
+  },
+  {
+   "title": "AI Pioneers - AI and the future of education",
+   "program": "Erasmus+ Forward-Looking Projects",
+   "level": "European",
+   "year": 2023,
+   "status": "Completed",
+   "role": null,
+   "role_it": null,
+   "description": "A European network exploring the ethical and trustworthy use of artificial intelligence in adult education and VET.",
+   "description_it": "Una rete europea sull'uso etico e affidabile dell'intelligenza artificiale nell'educazione degli adulti e nella formazione professionale.",
+   "url": "https://aipioneers.org/",
+   "active": true,
+   "order": 180
+  },
+  {
+   "title": "Recovery at work nowadays",
+   "program": "PRIN 2022 PNRR, NextGenerationEU",
+   "level": "National",
+   "year": 2023,
+   "status": "Completed",
+   "role": null,
+   "role_it": null,
+   "description": "How hybrid and digital work shapes recovery from work stress, psychological detachment and work-life boundaries.",
+   "description_it": "Come il lavoro ibrido e digitale influenza il recupero dallo stress lavorativo, il distacco psicologico e i confini tra lavoro e vita privata.",
+   "url": null,
+   "active": true,
+   "order": 170
+  },
+  {
+   "title": "Agile High-Quality Work",
+   "program": "PRIN 2022, Italian Ministry of University and Research",
+   "level": "National",
+   "year": 2022,
+   "status": "Completed",
+   "role": null,
+   "role_it": null,
+   "description": "Resources of high-quality agile work and their effects on well-being, work-life balance and performance in public and private organizations.",
+   "description_it": "Le risorse del lavoro agile di alta qualità e i loro effetti su benessere, equilibrio vita-lavoro e prestazione in organizzazioni pubbliche e private.",
+   "url": null,
+   "active": true,
+   "order": 160
+  },
+  {
+   "title": "PROBEN - Promoting psychophysical well-being and countering smartphone addiction",
+   "program": "Italian Ministry of University and Research (D.D. 1159/2023)",
+   "level": "National",
+   "year": 2025,
+   "status": "Ongoing",
+   "role": null,
+   "role_it": null,
+   "description": "An intervention model for university students' well-being, covering psychological support, physical health, economic and occupational well-being and community initiatives.",
+   "description_it": "Un modello di intervento per il benessere degli studenti universitari tra supporto psicologico, salute fisica, benessere economico-occupazionale e iniziative di comunità.",
+   "url": null,
+   "active": true,
+   "order": 150
+  },
+  {
+   "title": "i-NEST - Interconnected Nord-Est Innovation Ecosystem",
+   "program": "PNRR M4C2, Innovation Ecosystems",
+   "level": "National",
+   "year": 2022,
+   "status": "Ongoing",
+   "role": "Member of the Intellectual Output Group",
+   "role_it": "Membro dell'Intellectual Output Group",
+   "description": "The North-East innovation ecosystem for the digital and green transition of the territory.",
+   "description_it": "L'ecosistema dell'innovazione del Nord-Est per la transizione digitale ed ecologica del territorio.",
+   "url": null,
+   "active": true,
+   "order": 140
+  },
+  {
+   "title": "NERDVET - Think smart! Critical thinking and media literacy in VET",
+   "program": "Erasmus+ KA3",
+   "level": "European",
+   "year": 2022,
+   "status": "Completed",
+   "role": null,
+   "role_it": null,
+   "description": "A model and toolkit to embed critical thinking and media literacy as learning outcomes in vocational education curricula.",
+   "description_it": "Un modello e un toolkit per integrare pensiero critico e competenze mediatiche nei curricula della formazione professionale.",
+   "url": null,
+   "active": true,
+   "order": 130
+  },
+  {
+   "title": "SwitchOff - Support for workers' well-being during remote work",
+   "program": "Erasmus+ KA2",
+   "level": "European",
+   "year": 2022,
+   "status": "Completed",
+   "role": null,
+   "role_it": null,
+   "description": "Tools, training and an e-learning platform helping HR professionals support remote workers' recovery and disconnection.",
+   "description_it": "Strumenti, formazione e una piattaforma e-learning per aiutare i professionisti HR a sostenere il recupero e la disconnessione dei lavoratori da remoto.",
+   "url": null,
+   "active": true,
+   "order": 120
+  },
+  {
+   "title": "TACCLE AI - VET teachers and trainers in the age of Artificial Intelligence",
+   "program": "Erasmus+ KA2",
+   "level": "European",
+   "year": 2019,
+   "status": "Completed",
+   "role": null,
+   "role_it": null,
+   "description": "Continuing professional development and an open online course on artificial intelligence for VET teachers and trainers.",
+   "description_it": "Sviluppo professionale continuo e un corso online aperto sull'intelligenza artificiale per insegnanti e formatori della formazione professionale.",
+   "url": null,
+   "active": true,
+   "order": 110
+  },
+  {
+   "title": "AttiVISTI - Spaces of participation for young people",
+   "program": "Fondazione Cariverona, Orienta il tuo futuro 2025",
+   "level": "Regional",
+   "year": 2025,
+   "status": "Ongoing",
+   "role": null,
+   "role_it": null,
+   "description": "Active citizenship and participation of young people in Verona, Vicenza and Belluno; the University of Verona leads the internal evaluation.",
+   "description_it": "Cittadinanza attiva e partecipazione dei giovani a Verona, Vicenza e Belluno; l'Università di Verona cura la valutazione interna.",
+   "url": null,
+   "active": true,
+   "order": 100
+  },
+  {
+   "title": "INTRECCI - Networks of value, companies and territories towards innovative welfare",
+   "program": "Veneto Region, ESF+ 2021-2027 (Well-Fare)",
+   "level": "Regional",
+   "year": 2025,
+   "status": "Ongoing",
+   "role": null,
+   "role_it": null,
+   "description": "Integrated welfare interventions connecting people, services and communities against fragility and inequality.",
+   "description_it": "Interventi integrati di welfare che collegano persone, servizi e comunità contro fragilità e disuguaglianze.",
+   "url": null,
+   "active": true,
+   "order": 90
+  },
+  {
+   "title": "E-FraLit - Employability and fragile literacies",
+   "program": "Fondazione Cariverona, Excellence in Scientific Research 2018",
+   "level": "Regional",
+   "year": 2022,
+   "status": "Completed",
+   "role": null,
+   "role_it": null,
+   "description": "Assessment and tailored training to improve the employability of adults with specific learning disorders or Italian as a second language.",
+   "description_it": "Valutazione e formazione personalizzata per l'occupabilità di adulti con DSA o con l'italiano come seconda lingua.",
+   "url": null,
+   "active": true,
+   "order": 80
+  },
+  {
+   "title": "G.E.C.O. - Gender equality, change and employment",
+   "program": "Veneto Region, ESF+ 2021-2027",
+   "level": "Regional",
+   "year": 2023,
+   "status": "Completed",
+   "role": null,
+   "role_it": null,
+   "description": "Barriers and inclusion policies for young women's employability in the Verona labour market.",
+   "description_it": "Barriere e politiche di inclusione per l'occupabilità delle giovani donne nel mercato del lavoro veronese.",
+   "url": null,
+   "active": true,
+   "order": 70
+  },
+  {
+   "title": "Safety Takes Flight - Burnout prevention in helicopter emergency services",
+   "program": "Veneto Region, ESF",
+   "level": "Regional",
+   "year": 2021,
+   "status": "Completed",
+   "role": null,
+   "role_it": null,
+   "description": "A training intervention on non-technical skills and recovery to prevent burnout among air rescue operators.",
+   "description_it": "Un intervento formativo su competenze non tecniche e recupero per prevenire il burnout tra gli operatori dell'elisoccorso.",
+   "url": null,
+   "active": true,
+   "order": 60
+  }
+ ],
+ "items": [
+  {
+   "kind": "Talk",
+   "title": "L'Ingegnere Artificiale, Assembly of the Order of Engineers of Verona",
+   "title_it": "L'Ingegnere Artificiale, Assemblea dell'Ordine degli Ingegneri di Verona",
+   "date": "2026-12-18",
+   "place": "Palazzo della Gran Guardia, Verona",
+   "text": "Invited talk on artificial intelligence and work.",
+   "text_it": "Intervento su invito su intelligenza artificiale e lavoro.",
+   "url": null,
+   "home": true,
+   "active": true
+  },
+  {
+   "kind": "News",
+   "title": "New article in Personnel Review on neurodivergent workers",
+   "title_it": "Nuovo articolo su Personnel Review sui lavoratori neurodivergenti",
+   "date": null,
+   "place": null,
+   "text": "A PRISMA systematic review of policy effectiveness and employee well-being.",
+   "text_it": "Una revisione sistematica PRISMA sull'efficacia delle politiche e sul benessere dei lavoratori.",
+   "url": "https://doi.org/10.1108/PR-03-2026-0443",
+   "home": true,
+   "active": true
+  },
+  {
+   "kind": "News",
+   "title": "AttiVISTI project under way with ENAIP Veneto",
+   "title_it": "Avviato il progetto AttiVISTI con ENAIP Veneto",
+   "date": null,
+   "place": null,
+   "text": "A longitudinal evaluation of youth participation in Verona, Vicenza and Belluno, funded by Fondazione Cariverona.",
+   "text_it": "Una valutazione longitudinale della partecipazione dei giovani a Verona, Vicenza e Belluno, finanziata da Fondazione Cariverona.",
+   "url": null,
+   "home": true,
+   "active": true
+  }
+ ]
+}
