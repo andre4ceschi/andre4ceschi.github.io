@@ -30,6 +30,7 @@ T = {
         "months": ["January", "February", "March", "April", "May", "June", "July", "August",
                    "September", "October", "November", "December"],
         "notfound": "Page not found", "gohome": "Go to the home page", "switch": "Italiano",
+        "toc": "On this page", "affil": "Affiliations", "explore": "Explore", "profiles": "Profiles",
     },
     "it": {
         "tagline": "Professore associato di Psicologia del lavoro e delle organizzazioni, Università di Verona",
@@ -41,6 +42,7 @@ T = {
         "months": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
                    "settembre", "ottobre", "novembre", "dicembre"],
         "notfound": "Pagina non trovata", "gohome": "Vai alla home", "switch": "English",
+        "toc": "In questa pagina", "affil": "Affiliazioni", "explore": "Esplora", "profiles": "Profili",
     },
 }
 
@@ -64,24 +66,43 @@ def inline(text):
     return "".join(out)
 
 
+def slugify(text):
+    t = re.sub(r"<[^>]+>", "", text).lower()
+    t = re.sub(r"[^a-z0-9\u00c0-\u017f]+", "-", t).strip("-")
+    return t or "section"
+
+
+WHEN = re.compile(r"^((?:\d{4}|dal \d{4}|from \d{4}|since \d{4})[^:]{0,24}):\s+(.+)$", re.I)
+
+
+def list_html(lines):
+    items = [l[2:].strip() for l in lines]
+    if len(items) >= 2 and all(WHEN.match(i) for i in items):
+        rows = "".join(f'<li><span class="when">{_fmt(WHEN.match(i).group(1))}</span>'
+                       f'<span class="what">{inline(WHEN.match(i).group(2))}</span></li>' for i in items)
+        return f'<ul class="timeline">{rows}</ul>'
+    return "<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>"
+
+
 def markdown(md):
-    """Return (h1, lead, body). The first '# ' heading is the page title and the
-    paragraph right after it the lead."""
+    """Return (h1, lead, body). The first '# ' heading is the page title; the
+    first one-line paragraph before any other heading is the lead."""
     blocks = [b.strip("\n") for b in re.split(r"\n\s*\n", md.strip()) if b.strip()]
     h1, lead, parts = None, None, []
     for b in blocks:
-        if b.startswith("# ") and h1 is None:
+        if b.startswith("# ") and h1 is None and not parts:
             h1 = b[2:].strip()
             continue
-        if h1 is not None and lead is None and not parts and not b.startswith(("#", "- ")):
-            lead = inline(b).replace("\n", "<br>")
+        if (lead is None and not parts and "\n" not in b and not b.startswith(("#", "- "))):
+            lead = inline(b)
             continue
         if b.startswith("## "):
-            parts.append(f"<h2>{inline(b[3:].strip())}</h2>")
+            t = inline(b[3:].strip())
+            parts.append(f'<h2 id="{slugify(t)}">{t}</h2>')
         elif b.startswith("### "):
             parts.append(f"<h3>{inline(b[4:].strip())}</h3>")
         elif all(l.startswith("- ") for l in b.splitlines()):
-            parts.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in b.splitlines()) + "</ul>")
+            parts.append(list_html(b.splitlines()))
         else:
             parts.append(f"<p>{inline(b).replace(chr(10), '<br>')}</p>")
     return h1, lead, "\n".join(parts)
@@ -134,7 +155,7 @@ def projects_html(data, lang, today):
         group = [r for r in rows if r.get("level") == level]
         if not group:
             continue
-        out.append(f"<h2>{T[lang]['levels'][level]}</h2><ol class=\"list\">")
+        out.append(f"<h2 id=\"{slugify(T[lang]['levels'][level])}\">{T[lang]['levels'][level]}</h2><ol class=\"list\">")
         for r in group:
             title = _fmt(r["title"])
             title = a(r["url"], title) if r.get("url") else f"<strong>{title}</strong>"
@@ -177,7 +198,7 @@ def news_html(data, lang, today):
     rows = rows[:4]
     if not rows:
         return ""
-    return (f'<section class="news"><h2>{T[lang]["news"]}</h2><ol class="list">' +
+    return (f'<section class="news"><h2 class="section-title">{T[lang]["news"]}</h2><ol class="list">' +
             "".join(item_li(r, lang, today) for r in rows) + "</ol></section>")
 
 
@@ -209,11 +230,34 @@ PROFILES = [("ORCID", "https://orcid.org/0000-0001-9059-9237"),
             ("APRESO", "https://apreso.org/")]
 
 
+AFFILIATIONS = {
+    "en": [("University of Verona", "Associate Professor, Department of Human Sciences", "https://www.dsu.univr.it/?ent=persona&id=4010&lang=en"),
+           ("APRESO Research Center", "Co-founder and Scientific Director, WOP section", "https://apreso.org/"),
+           ("Hochschule Ludwigshafen am Rhein", "Adjunct Professor", "")],
+    "it": [("Università di Verona", "Professore associato, Dipartimento di Scienze Umane", "https://www.dsu.univr.it/?ent=persona&id=4010"),
+           ("Centro di Ricerca APRESO", "Co-fondatore e Direttore Scientifico, sezione WOP", "https://apreso.org/"),
+           ("Hochschule Ludwigshafen am Rhein", "Adjunct Professor", "")],
+}
+
+
+def chips():
+    return '<p class="chips">' + " ".join(a(u, n, "chip") for n, u in PROFILES) + "</p>"
+
+
+def affiliations(lang):
+    rows = []
+    for name, role, url in AFFILIATIONS[lang]:
+        n = a(url, name) if url else f"<span>{name}</span>"
+        rows.append(f"<li><strong>{n}</strong><span>{role}</span></li>")
+    return (f'<aside class="affil"><h2 class="side-title">{T[lang]["affil"]}</h2>'
+            f'<ul>{"".join(rows)}</ul></aside>')
+
+
 def home_cards(lang):
-    cards = "".join(f'<a class="card" href="{path_for(s, lang)}"><strong>{t}</strong><span>{d}</span></a>'
-                    for s, t, d in HOME_CARDS[lang])
-    profiles = " ".join(a(u, n, "chip") for n, u in PROFILES)
-    return f'<section class="cards">{cards}</section><p class="chips">{profiles}</p>'
+    cards = "".join(f'<a class="card" href="{path_for(s, lang)}"><strong>{t}</strong><span>{d}</span>'
+                    f'<i aria-hidden="true">&rarr;</i></a>' for s, t, d in HOME_CARDS[lang])
+    return (f'<section class="explore"><h2 class="section-title">{T[lang]["explore"]}</h2>'
+            f'<div class="cards">{cards}</div></section>')
 
 
 INCLUDES = {"publications": publications_html, "projects": projects_html,
@@ -290,6 +334,14 @@ def footer(data, lang):
 """
 
 
+def toc(content, lang):
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', content)
+    if len(heads) < 3:
+        return ""
+    links = "".join(f'<a href="#{i}">{t}</a>' for i, t in heads)
+    return f'<aside class="toc"><p class="side-title">{T[lang]["toc"]}</p><nav>{links}</nav></aside>'
+
+
 def page_html(page, pages, data, lang, today):
     h1, lead, body = markdown(page["markdown"][lang])
     is_home = page["slug"] == "index"
@@ -300,15 +352,19 @@ def page_html(page, pages, data, lang, today):
     extra = inc(data, lang, today) if inc else ""
     lead_html = f'<p class="lead">{lead}</p>' if lead else ""
     if is_home:
-        photo = (f'<img class="portrait" src="{PHOTO}" alt="{NAME}" width="220" height="220">'
+        photo = (f'<img class="portrait" src="{PHOTO}" alt="{NAME}" width="200" height="200">'
                  if has_photo() else "")
-        hero = (f'<section class="hero home{" with-photo" if photo else ""}">{photo}'
-                f'<div><h1>{_fmt(title_text)}</h1>{lead_html}</div></section>')
-        main = (f'<main class="wrap">{hero}<div class="home-grid"><article class="prose">{body}</article>'
-                f'</div>{home_cards(lang)}<div class="prose">{extra}</div></main>')
+        hero = (f'<section class="page-hero home"><div class="wrap hero-row">{photo}'
+                f'<div class="hero-text"><h1>{_fmt(title_text)}</h1>{lead_html}{chips()}</div></div></section>')
+        main = (f'{hero}<main class="wrap">'
+                f'<div class="home-split"><article class="prose bio">{body}</article>{affiliations(lang)}</div>'
+                f'{home_cards(lang)}{extra}</main>')
     else:
-        main = (f'<main class="wrap"><section class="hero"><h1>{_fmt(title_text)}</h1>{lead_html}</section>'
-                f'<article class="prose">{body}{extra}</article></main>')
+        content = body + extra
+        side = toc(content, lang)
+        hero = (f'<section class="page-hero"><div class="wrap"><h1>{_fmt(title_text)}</h1>{lead_html}</div></section>')
+        main = (f'{hero}<main class="wrap page-grid{" has-toc" if side else ""}">'
+                f'<article class="prose">{content}</article>{side}</main>')
     return head(doc_title, desc, page["slug"], lang) + "<body>\n" + header(pages, page["slug"], lang) + main + "\n" + footer(data, lang)
 
 
@@ -350,9 +406,9 @@ def build(out, today):
     (out / "404.html").write_text(
         head(f"{T['en']['notfound']} | {NAME}", T["en"]["tagline"], "", "en") + "<body>\n" +
         header(pages, "", "en") +
-        f'<main class="wrap"><section class="hero"><h1>{T["en"]["notfound"]}</h1>'
+        f'<section class="page-hero"><div class="wrap"><h1>{T["en"]["notfound"]}</h1>'
         f'<p class="lead"><a href="/">{T["en"]["gohome"]}</a> &middot; <a href="/it/">{T["it"]["gohome"]}</a></p>'
-        "</section></main>\n" + footer(data, "en"), encoding="utf-8")
+        "</div></section><main class=\"wrap page-grid\"></main>\n" + footer(data, "en"), encoding="utf-8")
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>https://{DOMAIN}{u}</loc></url>\n" for u in urls) + "</urlset>\n",
