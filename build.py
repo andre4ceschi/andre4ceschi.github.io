@@ -152,7 +152,7 @@ def projects_html(data, lang, today):
 def item_li(r, lang, today):
     title = _fmt(loc(r, "title", lang))
     title = a(r["url"], title) if r.get("url") else f"<strong>{title}</strong>"
-    date = fmt_date(r.get("date"), lang)
+    date = fmt_date(r.get("date"), lang) or (str(r["year"]) if r.get("year") else "")
     if r.get("date") and r["date"][:10] >= today:
         date = f'<span class="tag">{T[lang]["upcoming"]}</span> {date}'
     meta = " · ".join(x for x in (date, _fmt(r.get("place") or "")) if x)
@@ -161,9 +161,13 @@ def item_li(r, lang, today):
             (f"<p>{_fmt(text)}</p>" if text else "") + "</li>")
 
 
+def sort_key(r):
+    return r.get("date") or (f"{r['year']}-00-00" if r.get("year") else "0000")
+
+
 def talks_html(data, lang, today):
     rows = [r for r in data.get("items", []) if r.get("active") and r.get("kind") == "Talk"]
-    rows.sort(key=lambda r: r.get("date") or "", reverse=True)
+    rows.sort(key=sort_key, reverse=True)
     return f'<ol class="list">{"".join(item_li(r, lang, today) for r in rows)}</ol>' if rows else ""
 
 
@@ -175,6 +179,41 @@ def news_html(data, lang, today):
         return ""
     return (f'<section class="news"><h2>{T[lang]["news"]}</h2><ol class="list">' +
             "".join(item_li(r, lang, today) for r in rows) + "</ol></section>")
+
+
+PHOTO = "/assets/photo.jpg"
+
+
+def has_photo():
+    return (ROOT / "assets" / "photo.jpg").exists()
+
+
+HOME_CARDS = {
+    "en": [("research", "Research", "Individual differences, decisions, interventions and AI at work"),
+           ("projects", "Projects", "European, national and regional funded research"),
+           ("publications", "Publications", "Selected recent articles and full lists"),
+           ("teaching", "Teaching", "Courses in Verona and Ludwigshafen, Masters in HR"),
+           ("cv", "CV", "Positions, roles, associations and awards"),
+           ("talks", "Talks", "Invited talks and conference presentations")],
+    "it": [("research", "Ricerca", "Differenze individuali, decisioni, interventi e IA nel lavoro"),
+           ("projects", "Progetti", "Ricerca finanziata europea, nazionale e regionale"),
+           ("publications", "Pubblicazioni", "Articoli recenti in evidenza ed elenchi completi"),
+           ("teaching", "Didattica", "Corsi a Verona e Ludwigshafen, Master in ambito HR"),
+           ("cv", "CV", "Posizioni, ruoli, associazioni e premi"),
+           ("talks", "Interventi", "Interventi su invito e relazioni a convegni")],
+}
+PROFILES = [("ORCID", "https://orcid.org/0000-0001-9059-9237"),
+            ("Scopus", "https://www.scopus.com/authid/detail.uri?authorId=36522629800"),
+            ("IRIS UniVR", "https://iris.univr.it/cris/rp/rp01292"),
+            ("LinkedIn", "https://www.linkedin.com/in/andre4ceschi"),
+            ("APRESO", "https://apreso.org/")]
+
+
+def home_cards(lang):
+    cards = "".join(f'<a class="card" href="{path_for(s, lang)}"><strong>{t}</strong><span>{d}</span></a>'
+                    for s, t, d in HOME_CARDS[lang])
+    profiles = " ".join(a(u, n, "chip") for n, u in PROFILES)
+    return f'<section class="cards">{cards}</section><p class="chips">{profiles}</p>'
 
 
 INCLUDES = {"publications": publications_html, "projects": projects_html,
@@ -219,7 +258,7 @@ def header(pages, current, lang):
               f'lang="{other}">{T[lang]["switch"]}</a>')
     return f"""<header class="site-header">
   <div class="wrap header-row">
-    <a class="wordmark" href="{path_for('index', lang)}"><span class="mono" aria-hidden="true">AC</span>{NAME}</a>
+    <a class="wordmark" href="{path_for('index', lang)}">{NAME}</a>
     <nav>{''.join(items)}{switch}</nav>
   </div>
 </header>
@@ -249,18 +288,17 @@ def page_html(page, pages, data, lang, today):
     inc = INCLUDES.get(page.get("include"))
     extra = inc(data, lang, today) if inc else ""
     lead_html = f'<p class="lead">{lead}</p>' if lead else ""
-    return (head(doc_title, desc, page["slug"], lang) + "<body>\n" + header(pages, page["slug"], lang) +
-            f"""<main class="wrap">
-  <section class="hero{' home' if is_home else ''}">
-    <h1>{_fmt(title_text)}</h1>
-    {lead_html}
-  </section>
-  <article class="prose">
-{body}
-{extra}
-  </article>
-</main>
-""" + footer(data, lang))
+    if is_home:
+        photo = (f'<img class="portrait" src="{PHOTO}" alt="{NAME}" width="220" height="220">'
+                 if has_photo() else "")
+        hero = (f'<section class="hero home{" with-photo" if photo else ""}">{photo}'
+                f'<div><h1>{_fmt(title_text)}</h1>{lead_html}</div></section>')
+        main = (f'<main class="wrap">{hero}<div class="home-grid"><article class="prose">{body}</article>'
+                f'</div>{home_cards(lang)}<div class="prose">{extra}</div></main>')
+    else:
+        main = (f'<main class="wrap"><section class="hero"><h1>{_fmt(title_text)}</h1>{lead_html}</section>'
+                f'<article class="prose">{body}{extra}</article></main>')
+    return head(doc_title, desc, page["slug"], lang) + "<body>\n" + header(pages, page["slug"], lang) + main + "\n" + footer(data, lang)
 
 
 def link_page(data, today):
@@ -269,7 +307,7 @@ def link_page(data, today):
             .replace(f"https://{DOMAIN}/404.html", f"https://{DOMAIN}/link/") +
             f"""<body class="linkpage">
 <main class="links-wrap">
-  <div class="avatar" aria-hidden="true">AC</div>
+  {('<img class="avatar" src="' + PHOTO + '" alt="' + NAME + '">') if has_photo() else ''}
   <h1>{NAME} Ph.D.</h1>
   <p class="sub">{SHORT_TAGLINE}</p>
   <nav class="buttons">{buttons}</nav>

@@ -4,7 +4,7 @@ Personal website of Andrea Ceschi. Content lives in Notion (private space "Andre
 
 ## How it works
 
-1. `content/site.json` is the export of the Notion page: one entry per subpage (Home, Research, Projects, Publications, Talks, Teaching, CV, Contact, Privacy), each with the English text (main subpages) and the Italian text (subpages of "Italiano"), plus the databases "Link in bio di Andrea" (`links`, page `/link/`), "Pubblicazioni in evidenza" (`publications`), "Progetti del sito" (`projects`) and "Interventi e news del sito" (`items`: Talk rows on /talks/, rows with In home on the home page).
+1. `content/site.json` is the export of the Notion page: one entry per subpage (Home, Research, Projects, Publications, Talks, Teaching, CV, Contact, Privacy), each with the English text (main subpages) and the Italian text (subpages of "Italiano"), plus the databases "Link in bio di Andrea" (`links`, page `/link/`), "Pubblicazioni in evidenza" (`publications`), "Progetti del sito" (`projects`) and "Interventi e news del sito" (`items`: Talk rows on /talks/, rows with In home on the home page; `date` for an exact date, `year` when only the year is known).
 2. `build.py` (no dependencies) renders `content/site.json` into `_site/`.
 3. `.github/workflows/deploy.yml` builds and deploys on every push to `main`, and once a day so links with an expiry date disappear on time.
 
@@ -19,5 +19,7 @@ Personal website of Andrea Ceschi. Content lives in Notion (private space "Andre
 ## Local preview
 
     python3 build.py && python3 -m http.server -d _site 8000
+
+The portrait is `assets/photo.jpg` (home page and /link/); without it the pages show no photo.
 
 Fonts: Montserrat and Lato, self-hosted (SIL Open Font License, see `assets/fonts`). Accent colour: Avio #5D8AA8.
