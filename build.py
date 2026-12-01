@@ -222,6 +222,16 @@ INCLUDES = {"publications": publications_html, "projects": projects_html,
 
 # ---------- page templates ----------
 
+def og_image():
+    if not has_photo():
+        return ""
+    url = f"https://{DOMAIN}{PHOTO}"
+    return (f'<meta property="og:image" content="{url}">\n'
+            '<meta property="og:image:width" content="600">\n'
+            '<meta property="og:image:height" content="600">\n'
+            '<meta name="twitter:card" content="summary">\n')
+
+
 def head(title, desc, slug, lang, alternates=True):
     canonical = f"https://{DOMAIN}{path_for(slug, lang) if slug else '/404.html'}"
     alt = ""
@@ -240,7 +250,8 @@ def head(title, desc, slug, lang, alternates=True):
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="profile">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="{NAME}">
+{og_image()}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 """
